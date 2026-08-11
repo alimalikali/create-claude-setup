@@ -29,5 +29,8 @@
     "agents",
     "hooks",
     "skills"
-  ]
+  ],
+  "repository": {
+    "type": "git", "url": "https://github.com/alimalikali/create-claude-setup.git"
+  }
 }
