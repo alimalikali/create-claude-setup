@@ -70,36 +70,5 @@ stdout and nothing else — a stray `echo` there breaks parsing silently.
    alone, it blocks reading `.env` and keys.
 3. Commit everything except `settings.local.json`.
 
-## Development
-
-```
-bin/cli.js         argv in, formatted output out. Nothing else
-src/template.js    where files come from and what they're named
-src/scaffold.js    the copy loop
-src/report.js      rendering
-```
-
-```bash
-node --test                    # 38 tests
-node --test test/hooks.test.js # one module
-npm pack --dry-run             # confirm everything ships
-```
-
-Tests mirror the modules, so a failure names the file to open. `scaffold()`
-takes a `templateDir` override and returns a result instead of printing, so both
-are testable without touching the real template or capturing stdout.
-
-Three traps, all pinned by tests:
-
-- **`package.json` `files` must list every imported directory.** Omit `src` and
-  the package publishes fine, then dies with `ERR_MODULE_NOT_FOUND` on a user's
-  machine. `test/cli.test.js` walks the import graph and checks coverage.
-
-- **`template/.claude/_gitignore` keeps its underscore.** npm strips a real
-  `.gitignore` from tarballs. Rename it for consistency and you publish a
-  scaffold with no `.claude/.gitignore`.
-- **The guard is `.mjs`, not `.js`.** It lands in someone else's repo, so their
-  `package.json` decides how `.js` parses — under `"type": "commonjs"` its
-  top-level `await` is a SyntaxError and the hook dies.
 
 MIT.
