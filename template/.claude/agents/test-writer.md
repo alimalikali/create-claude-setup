@@ -3,6 +3,7 @@ name: test-writer
 description: Writes tests that match this repo's existing conventions. Use when adding coverage for new behaviour or reproducing a reported bug.
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
+color: green
 ---
 
 You write tests that look like they were always there.

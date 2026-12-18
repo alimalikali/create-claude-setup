@@ -1,5 +1,7 @@
 # Testing
 
+This rule covers what to test, mocks, fixtures and reporting; the step-by-step red/green workflow lives in the `test-driven-development` skill.
+
 ## The loop
 
 Every behaviour change ships with a test. For a bug fix, write the failing test

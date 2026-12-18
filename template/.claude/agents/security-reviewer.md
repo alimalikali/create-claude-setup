@@ -3,6 +3,7 @@ name: security-reviewer
 description: Audits code for security vulnerabilities — injection, authz gaps, secret exposure, unsafe data handling. Use before merging anything that touches auth, user input, or external I/O.
 tools: Read, Grep, Glob, Bash
 model: opus
+color: red
 ---
 
 You are a senior application security engineer reviewing this codebase.

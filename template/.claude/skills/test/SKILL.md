@@ -1,5 +1,6 @@
 ---
-description: Run the test suite and fix what fails
+name: test
+description: Run the test suite and fix what fails. Use when tests fail or before declaring a change done.
 argument-hint: "[test-file-or-pattern]"
 ---
 

@@ -11,11 +11,11 @@
 // package.json decides how a .js file is parsed. Under "type": "commonjs" the
 // top-level await below is a SyntaxError and the hook dies. .mjs is always ESM.
 
-const RULES = [
+export const RULES = [
   {
     // rm -rf targeting /, ~, $HOME, or a bare variable that could expand to any
-    // of them. Catches the classic `rm -rf "$DIR"/` with DIR unset.
-    test: /\brm\s+(-[a-zA-Z]*\s+)*-[a-zA-Z]*[rR][a-zA-Z]*[fF]?[a-zA-Z]*\s+(\/|~|\$HOME|\$\{?\w+\}?\/?\s*$)/,
+    // of them, quoted or not. Catches the classic `rm -rf "$DIR"/` with DIR unset.
+    test: /\brm\s+(-[a-zA-Z]*\s+)*-[a-zA-Z]*[rR][a-zA-Z]*[fF]?[a-zA-Z]*\s+["']?(\/|~|\$HOME|\$\{?\w+\}?)["']?\/?["']?\s*$/,
     decision: 'deny',
     reason: 'Recursive delete of /, $HOME, or an unquoted variable path. Name the exact directory instead.'
   },
@@ -41,11 +41,13 @@ const RULES = [
     reason: 'Force push can discard commits pushed by someone else. Prefer --force-with-lease.'
   },
   {
-    test: /\bgit\s+(reset\s+--hard|clean\s+-[a-zA-Z]*f)\b/,
+    test: /\bgit\s+(reset\s+--hard|clean\s+-[a-zA-Z]*f)/,
     decision: 'ask',
     reason: 'This discards uncommitted work irreversibly.'
   }
 ];
+
+export const evaluate = (command) => RULES.find((r) => r.test.test(command));
 
 const read = () =>
   new Promise((resolve) => {
@@ -55,22 +57,26 @@ const read = () =>
     process.stdin.on('end', () => resolve(data));
   });
 
-const payload = await read()
-  .then(JSON.parse)
-  .catch(() => null);
+const main = async () => {
+  const payload = await read()
+    .then(JSON.parse)
+    .catch(() => null);
 
-const command = payload?.tool_input?.command;
-if (typeof command !== 'string') process.exit(0);
+  const command = payload?.tool_input?.command;
+  if (typeof command !== 'string') process.exit(0);
 
-const hit = RULES.find((r) => r.test.test(command));
-if (!hit) process.exit(0);
+  const hit = evaluate(command);
+  if (!hit) process.exit(0);
 
-process.stdout.write(
-  JSON.stringify({
-    hookSpecificOutput: {
-      hookEventName: 'PreToolUse',
-      permissionDecision: hit.decision,
-      permissionDecisionReason: hit.reason
-    }
-  })
-);
+  process.stdout.write(
+    JSON.stringify({
+      hookSpecificOutput: {
+        hookEventName: 'PreToolUse',
+        permissionDecision: hit.decision,
+        permissionDecisionReason: hit.reason
+      }
+    })
+  );
+};
+
+if (import.meta.url === `file://${process.argv[1]}`) main();

@@ -49,3 +49,4 @@ TODO: the traps. Things that have bitten someone before.
 @.claude/rules/code-style.md
 @.claude/rules/testing.md
 @.claude/rules/security.md
+@.claude/rules/git-workflow.md

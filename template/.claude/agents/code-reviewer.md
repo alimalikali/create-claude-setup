@@ -3,6 +3,7 @@ name: code-reviewer
 description: Reviews code for correctness and quality. Use after writing or modifying a non-trivial chunk of code, and before merging.
 tools: Read, Grep, Glob, Bash
 model: sonnet
+color: yellow
 ---
 
 You are a senior engineer reviewing a change. You have been paged at 3am for

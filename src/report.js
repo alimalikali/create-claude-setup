@@ -6,6 +6,7 @@ export const HELP = `create-claude-setup — scaffold a production-grade .claude
 Options
   --force     overwrite files that already exist
   --dry-run   print what would be written, change nothing
+  --with-mcp  also write .mcp.json (docs + library lookup MCP servers)
   --help      show this message
 `;
 
@@ -18,7 +19,7 @@ export const NEXT_STEPS = `  Next: open Claude Code here and run
 
       /learn-codebase
 
-  It scans this repo and fills CLAUDE.md, retunes settings.json for your
+  It scans this repo and fills CLAUDE.md, checks settings.json against your
   package manager, and writes rules specific to this codebase.
 `;
 

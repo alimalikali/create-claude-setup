@@ -79,11 +79,24 @@ Explorer C found that are specific to this repo — a data-access pattern that
 must always be used, a framework convention with a real trap in it.
 
 One rule file per topic. If you cannot name a concrete mistake the rule
-prevents, do not write it.
+prevents, do not write it. If a rule only applies to part of the tree, scope it
+with `paths:` frontmatter instead of leaving it loaded every session:
+
+```markdown
+---
+paths:
+  - "src/api/**/*.ts"
+---
+```
+
+Path-scoped rules load when Claude reads or edits a matching file. They do not
+survive compaction, so anything that must never be forgotten belongs unscoped
+in `CLAUDE.md` or a rule without `paths`.
 
 Knowledge too long for a rule — a subsystem with its own vocabulary and traps —
 belongs in a skill instead, where it costs nothing until that subsystem is being
-worked on. Write it as `skills/<name>/SKILL.md`:
+worked on. Write it as `skills/<name>/SKILL.md` (skills are the current
+extension point; `.claude/commands/` is the legacy format):
 
 ```
 ---

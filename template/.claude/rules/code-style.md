@@ -3,7 +3,6 @@
 Binding for every edit in this repo. Override only when explicitly told to.
 
 ## Match the surrounding code
-
 Quote style, semicolons, indent, naming, comment density — copy what the file
 already does, even if you would write it differently. A diff that reads like the
 rest of the file is worth more than a diff that is objectively prettier.
