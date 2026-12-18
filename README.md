@@ -4,7 +4,12 @@ Scaffold a production-grade `.claude/` directory into any repo.
 
 ```bash
 npm create claude-setup
+# or
+npx create-claude-setup
 ```
+
+Do not `npm install` this as a dependency — it is a one-shot scaffolder, meant
+to be run, not imported.
 
 No prompts, no dependencies, no network calls. Writes files that don't exist,
 skips ones that do. Safe to re-run, safe in a repo that already has a `.claude/`.
